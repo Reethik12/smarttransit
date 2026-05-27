@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chennai MTC Route Finder</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <aside class="sidebar">
+        <header class="brand">
+          <span class="logo">MTC</span>
+          <div>
+            <h1>Chennai MTC Route Finder</h1>
+            <p>Stop search, route maps, live buses, arrival prediction</p>
+          </div>
+        </header>
+
+        <section class="search-card">
+          <label for="stopSearch">Search like MTC</label>
+          <input id="stopSearch" placeholder="Enter stop, route, area, hospital, or stop id" autocomplete="off" />
+          <div class="quick-search">
+            <button data-query="Otteri TB Hospital">Otteri TB Hospital</button>
+            <button data-query="Mannurpet">Mannurpet</button>
+            <button data-query="19B">19B</button>
+            <button data-query="D70">D70</button>
+          </div>
+        </section>
+
+        <div class="stats" id="stats">
+          <span>Loading route graph...</span>
+        </div>
+
+        <nav class="tabs">
+          <button class="tab active" data-tab="planner">Plan</button>
+          <button class="tab" data-tab="live">Live</button>
+          <button class="tab" data-tab="routes">Routes</button>
+          <button class="tab" data-tab="modules">Project</button>
+        </nav>
+
+        <section class="tab-page active" id="plannerPage">
+          <div class="panel">
+            <h2>Stops and Routes</h2>
+            <div class="list" id="stopResults"></div>
+          </div>
+
+          <div class="panel">
+            <h2>Journey Planner</h2>
+            <div class="planner-grid">
+              <input id="fromStop" placeholder="From stop id" />
+              <input id="toStop" placeholder="To stop id" />
+              <button id="planBtn">Find route</button>
+            </div>
+            <div id="planResult" class="result"></div>
+          </div>
+        </section>
+
+        <section class="tab-page" id="livePage">
+          <div class="panel">
+            <h2>Live Bus Tracking</h2>
+            <button id="refreshBtn">Refresh buses</button>
+            <div class="list compact" id="busResults"></div>
+          </div>
+        </section>
+
+        <section class="tab-page" id="routesPage">
+          <div class="panel">
+            <h2>Route-wise Information</h2>
+            <input id="routeSearch" placeholder="Search route number or destination" autocomplete="off" />
+            <div class="list routes" id="routeResults"></div>
+          </div>
+        </section>
+
+        <section class="tab-page" id="modulesPage">
+          <div class="panel">
+            <h2>Project Modules</h2>
+            <div id="moduleList" class="module-list"></div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="map-panel">
+        <div class="topbar">
+          <span id="liveBadge">Starting...</span>
+          <span id="sourceBadge">Local MTC dataset</span>
+        </div>
+        <div id="map"></div>
+        <div class="info-panel" id="details">
+          Search for a stop or route to show it on the map.
+        </div>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="./app.js?v=6"></script>
+  </body>
+</html>

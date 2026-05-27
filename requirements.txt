@@ -1,0 +1,2 @@
+# SmartTransit uses standard Python libraries.
+# No external dependencies are required.

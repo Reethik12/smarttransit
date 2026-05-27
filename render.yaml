@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: smarttransit-web
+    env: python
+    buildCommand: "echo 'No build required'"
+    startCommand: "python backend/app.py"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: MTC_API_PORT
+        value: 8010
